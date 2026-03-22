@@ -9,7 +9,7 @@ from pathlib import Path
 
 import streamlit as st
 
-from stonks_ai.config import LLM_MODEL, LLM_API_BASE, LLM_API_KEY
+from stonks_ai.config import LLM_MODEL, LLM_BASE_URL, LLM_API_KEY
 from stonks_ai.db import (
     add_message,
     clear_context,
@@ -136,7 +136,7 @@ html, body, [class*="css"] { font-family: 'Inter', sans-serif; }
 }
 
 /* Hide Streamlit branding */
-#MainMenu, footer, header { visibility: hidden; }
+#MainMenu, footer { visibility: hidden; }
 
 /* Chat input */
 .stChatInput > div {
@@ -242,7 +242,7 @@ def summarise_context(messages: list[dict], session_id: int) -> str:
 
     llm = LLM(
         model=LLM_MODEL,
-        base_url=LLM_API_BASE,
+        base_url=LLM_BASE_URL,
         api_key=LLM_API_KEY,
         temperature=0.2,
         max_tokens=1024,
@@ -453,7 +453,7 @@ if user_input:
 
                     llm = LLM(
                         model=LLM_MODEL,
-                        base_url=LLM_API_BASE,
+                        base_url=LLM_BASE_URL,
                         api_key=LLM_API_KEY,
                         temperature=0.4,
                         max_tokens=2048,
@@ -485,7 +485,7 @@ if user_input:
                     result = orchestrator.kickoff(full_prompt)
                     response = result.raw
                 except Exception as e:
-                    host = LLM_API_BASE.replace("/v1", "")
+                    host = LLM_BASE_URL.replace("/v1", "")
                     response = f"⚠️ LLM connection error: {e}\n\nEnsure local LLM is running at `{host}`."
 
         response_placeholder.markdown(response)

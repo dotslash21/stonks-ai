@@ -1,3 +1,5 @@
 .env
 __pycache__/
 .DS_Store
+crewai_memory/
+stonks_ai.db

@@ -15,16 +15,16 @@ from stonks_ai.tools.crawl_tool import CrawlPageTool, NewsSearchTool
 
 from stonks_ai.config import (
     LLM_MODEL,
-    LLM_API_BASE,
+    LLM_BASE_URL,
     LLM_API_KEY,
-    LLM_EMBEDDING_MODEL,
+    EMBEDDING_MODEL,
 )
 
 
 # ── LM Studio LLM (local) ─────────────────────────────────────────────────────
 _lm_studio_llm = LLM(
     model=LLM_MODEL,
-    base_url=LLM_API_BASE,
+    base_url=LLM_BASE_URL,
     api_key=LLM_API_KEY,  # LM Studio ignores key but LiteLLM requires one
     temperature=0.3,
     max_tokens=4096,
@@ -124,13 +124,8 @@ class StonksAi:
             process=Process.sequential,
             memory=True,  # Enable cross-session persistent memory (ChromaDB)
             verbose=True,
-            # Use configured local embedding endpoint — no external keys required
             embedder={
                 "provider": "openai",
-                "config": {
-                    "model_name": LLM_EMBEDDING_MODEL,
-                    "api_key": LLM_API_KEY,
-                    "api_base": LLM_API_BASE,
-                },
+                "config": {"model_name": EMBEDDING_MODEL, "api_key": LLM_API_KEY},
             },
         )
