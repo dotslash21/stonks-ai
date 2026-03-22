@@ -1,0 +1,37 @@
+[project]
+name = "stonks_ai"
+version = "0.1.0"
+description = "stonks-ai using crewAI"
+authors = [{ name = "Your Name", email = "you@example.com" }]
+requires-python = ">=3.12,<3.14"
+dependencies = [
+    "crewai[tools]==1.11.0",
+    "streamlit>=1.40.0",
+    "yfinance>=0.2.50",
+    "pandas-ta>=0.3.14b",
+    "crawl4ai>=0.4.0",
+    "tiktoken>=0.7.0"
+]
+
+[project.scripts]
+stonks_ai = "stonks_ai.main:run"
+run_crew = "stonks_ai.main:run"
+train = "stonks_ai.main:train"
+replay = "stonks_ai.main:replay"
+test = "stonks_ai.main:test"
+run_with_trigger = "stonks_ai.main:run_with_trigger"
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.crewai]
+type = "crew"
+
+[tool.uv]
+required-environments = ["sys_platform == 'win32' and platform_machine == 'AMD64'"]
+
+[dependency-groups]
+dev = [
+    "ruff>=0.15.7",
+]

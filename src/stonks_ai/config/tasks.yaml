@@ -1,0 +1,98 @@
+technical_analysis_task:
+  description: >
+    Fetch OHLCV price data for {ticker} over the last {period} and compute key technical
+    indicators. Retrieve the user's investment profile from your internal memory, and
+    interpret the following appropriately:
+    - RSI (14) momentum signal
+    - MACD crossover status
+    - EMA 20/50/200 trend alignment
+    - Bollinger Band width and position (squeeze/expansion)
+    - ATR for volatility context
+    - Key support and resistance levels
+
+    Output a concise markdown report. End with a one-line Technical Verdict:
+    BULLISH / BEARISH / NEUTRAL with a confidence level (High/Medium/Low).
+  expected_output: >
+    A markdown report (max 400 words) with clearly labelled sections for Momentum,
+    Trend, Volatility, and a final "Technical Verdict" line.
+  agent: chartist
+
+news_research_task:
+  description: >
+    Search for the latest news, corporate announcements, and market developments for {ticker}
+    and its sector. Focus on events in the last 30 days. Prioritize:
+    - Quarterly earnings results or guidance
+    - Management commentary or leadership changes
+    - Regulatory/SEBI or government policy impact
+    - Sector-wide tailwinds or headwinds
+    - Any FII/DII activity if available
+
+    Output a tight markdown summary. End with a one-line Sentiment Verdict:
+    POSITIVE / NEGATIVE / MIXED with a confidence level.
+  expected_output: >
+    A markdown report (max 400 words) with bullet-pointed key findings and a final
+    "Sentiment Verdict" line.
+  agent: scout
+
+fundamental_analysis_task:
+  description: >
+    Analyze the financial fundamentals of {ticker}. Review:
+    - Revenue and net income trends (YoY)
+    - Gross margin and net margin quality
+    - Debt levels and interest coverage
+    - Cash flow from operations vs capex (Free Cash Flow yield)
+    - Valuation ratios: PE, Forward PE, PB, EV/EBITDA vs sector peers
+    - Analyst consensus target price vs current price
+
+    Retrieve the user's profile from your memory. Tailor your output to their horizon
+    (short-term traders care about near-term earnings beats; long-term investors care
+    about ROIC and balance sheet strength).
+
+    Output a concise markdown report. End with a one-line Fundamental Verdict:
+    UNDERVALUED / FAIRLY VALUED / OVERVALUED with a confidence level.
+  expected_output: >
+    A markdown report (max 400 words) with sections for Profitability, Balance Sheet,
+    Valuation, and a final "Fundamental Verdict" line.
+  agent: fundamentalist
+
+synthesis_task:
+  description: >
+    You have received three expert reports for {ticker}:
+    1. Technical Analysis (Chartist)
+    2. News & Sentiment (Scout)
+    3. Fundamental Analysis (Fundamentalist)
+
+    Synthesize these into a final advisory. Retrieve the user's investment horizon
+    and risk appetite from memory, and explicitly state how it influenced your decision.
+    Your output must contain:
+
+    ## {ticker} — Research Verdict
+
+    ### Synthesis Summary
+    (3–4 sentences integrating all three signals)
+
+    ### Profile Alignment
+    (1 sentence explaining why this verdict fits the user's risk profile and horizon)
+
+    ### Key Risks
+    (2–3 bullet points)
+
+    ### Suggested Levels (if applicable)
+    - Entry Zone: ₹X – ₹Y
+    - Stop Loss: ₹Z
+    - Target: ₹T1 / ₹T2
+
+    ### Final Verdict: **ENTRY / HOLD / EXIT**
+    (One clear recommendation with a brief rationale)
+
+    ---
+    *⚠️ Disclaimer: This is AI-generated research for informational purposes only.
+    Stonks AI is not registered with SEBI. This is not financial advice. Invest at your own risk.*
+  expected_output: >
+    A well-structured markdown advisory report with a clear ENTRY / HOLD / EXIT verdict
+    and supporting rationale, including suggested price levels and risk factors.
+  agent: orchestrator
+  context:
+    - technical_analysis_task
+    - news_research_task
+    - fundamental_analysis_task
